@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Where's Waldo — Project Detail | Yash Sharma</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #E91E63;
+            --secondary: #9C27B0;
+            --dark: #0A0E27;
+            --dark-blue: #1A1A2E;
+            --light: #F4F4F9;
+            --accent: #FFD700;
+            --text: #E8E8E8;
+        }
+
+        body {
+            font-family: 'Manrope', sans-serif;
+            background: var(--dark);
+            color: var(--text);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        .bg-decoration {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .bg-decoration::before,
+        .bg-decoration::after {
+            content: '';
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.15;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .bg-decoration::before {
+            width: 600px;
+            height: 600px;
+            background: var(--primary);
+            top: -200px;
+            right: -200px;
+        }
+
+        .bg-decoration::after {
+            width: 500px;
+            height: 500px;
+            background: var(--secondary);
+            bottom: -150px;
+            left: -150px;
+            animation-delay: 10s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(100px, -100px) scale(1.1); }
+            66% { transform: translate(-100px, 100px) scale(0.9); }
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 2rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(10, 14, 39, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .back-link {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s;
+        }
+
+        .back-link:hover {
+            color: var(--primary);
+            transform: translateX(-5px);
+        }
+
+        .logo {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.5rem;
+            font-weight: 400;
+            color: var(--primary);
+            letter-spacing: 1px;
+        }
+
+        .hero {
+            padding: 12rem 5% 6rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .project-label {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            background: rgba(233, 30, 99, 0.1);
+            border: 1px solid var(--primary);
+            border-radius: 50px;
+            color: var(--primary);
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+        }
+
+        h1 {
+            font-family: 'DM Serif Display', serif;
+            font-size: clamp(3rem, 6vw, 5rem);
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-description {
+            font-size: 1.3rem;
+            color: rgba(232, 232, 232, 0.7);
+            max-width: 800px;
+            margin-bottom: 3rem;
+            line-height: 1.8;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 3rem;
+        }
+
+        .tech-tag {
+            padding: 0.7rem 1.5rem;
+            background: rgba(233, 30, 99, 0.1);
+            border: 1px solid rgba(233, 30, 99, 0.3);
+            border-radius: 50px;
+            color: var(--primary);
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .project-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-block;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            box-shadow: 0 10px 30px rgba(233, 30, 99, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(233, 30, 99, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent);
+            background: rgba(255, 215, 0, 0.1);
+        }
+
+        .showcase {
+            padding: 4rem 5%;
+            position: relative;
+            z-index: 1;
+        }
+
+        .showcase-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            gap: 3rem;
+        }
+
+        .showcase-item {
+            background: linear-gradient(135deg, rgba(26, 26, 46, 0.6), rgba(10, 14, 39, 0.6));
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.4s;
+        }
+
+        .showcase-item:hover {
+            border-color: rgba(233, 30, 99, 0.3);
+            box-shadow: 0 30px 80px rgba(233, 30, 99, 0.2);
+        }
+
+        .showcase-image {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .showcase-caption {
+            padding: 2rem;
+        }
+
+        .showcase-caption h3 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: white;
+        }
+
+        .showcase-caption p {
+            color: rgba(232, 232, 232, 0.7);
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+
+        .features {
+            padding: 6rem 5%;
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-label {
+            color: var(--primary);
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-family: 'DM Serif Display', serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, rgba(26, 26, 46, 0.8), rgba(10, 14, 39, 0.8));
+            padding: 3rem 2.5rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.4s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(233, 30, 99, 0.3);
+            box-shadow: 0 20px 60px rgba(233, 30, 99, 0.2);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: white;
+        }
+
+        .feature-card p {
+            color: rgba(232, 232, 232, 0.7);
+            line-height: 1.7;
+        }
+
+        .challenges {
+            padding: 6rem 5%;
+            position: relative;
+            z-index: 1;
+            background: rgba(26, 26, 46, 0.3);
+        }
+
+        .challenges-content {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .challenge-item {
+            margin-bottom: 3rem;
+            padding: 2.5rem;
+            background: linear-gradient(135deg, rgba(26, 26, 46, 0.8), rgba(10, 14, 39, 0.8));
+            border-radius: 20px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .challenge-item h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: white;
+        }
+
+        .challenge-item .problem {
+            color: rgba(233, 30, 99, 0.9);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .challenge-item .solution {
+            color: rgba(232, 232, 232, 0.8);
+            line-height: 1.8;
+        }
+
+        footer {
+            padding: 3rem 5%;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            text-align: center;
+            color: rgba(232, 232, 232, 0.5);
+        }
+
+        @media (max-width: 768px) {
+            .project-links {
+                flex-direction: column;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-decoration"></div>
+
+    <nav>
+        <div class="nav-left">
+            <a href="../index.html" class="back-link">← Back to Portfolio</a>
+            <div class="logo">YS</div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <span class="project-label">Interactive Game</span>
+            <h1>Where's Waldo</h1>
+            <p class="hero-description">Built this game to learn how image processing and coordinate detection actually work. Players find hidden characters in crowded illustrations, and there's a leaderboard because competition makes everything more fun. Used bounding boxes to detect when someone clicks on the right spot.</p>
+            
+            <div class="tech-stack">
+                <span class="tech-tag">React</span>
+                <span class="tech-tag">Node.js</span>
+                <span class="tech-tag">Express</span>
+                <span class="tech-tag">PostgreSQL</span>
+                <span class="tech-tag">Image Processing</span>
+                <span class="tech-tag">Bounding Boxes</span>
+                <span class="tech-tag">Leaderboard System</span>
+            </div>
+
+            <div class="project-links">
+                <a href="https://github.com/YashSh7887" class="btn btn-primary">View on GitHub</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="showcase">
+        <div class="showcase-grid">
+            <div class="showcase-item">
+                <img src="../sources/wheresWaldo1.png" alt="Where's Waldo Game Interface" class="showcase-image">
+                <div class="showcase-caption">
+                    <h3>Interactive Game Board</h3>
+                    <p>The main game screen with all these tiny characters crammed in. You pick which character to find from the dropdown (star, shock, bee, jazz), click on the image when you spot them, and hope you're fast. The timer adds some pressure which makes it more engaging.</p>
+                </div>
+            </div>
+
+            <div class="showcase-item">
+                <img src="../sources/wheresWaldo2.png" alt="Leaderboard Display" class="showcase-image">
+                <div class="showcase-caption">
+                    <h3>Competitive Leaderboard</h3>
+                    <p>After you finish, your time gets saved and you can see how you stack up against other players. Nothing fancy, just names and times. Turns out people really like trying to beat each other's scores.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="section-header">
+            <div class="section-label">Capabilities</div>
+            <h2 class="section-title">Key Features</h2>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <h3>Precise Detection</h3>
+                <p>Each character has invisible bounding boxes around them. When you click, the code checks if your click landed inside those coordinates. Pretty satisfying when you nail it.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⏱️</div>
+                <h3>Performance Tracking</h3>
+                <p>Timer starts when the game loads and stops when you find everyone. Goes down to milliseconds because why not—makes the leaderboard more competitive.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🏆</div>
+                <h3>Global Leaderboard</h3>
+                <p>Your time automatically gets submitted when you finish. Check the leaderboard to see if you made it to the top. Nothing motivates you to play again quite like being ranked #2.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎨</div>
+                <h3>Rich Illustrations</h3>
+                <p>The images are packed with details and characters. Finding the right ones is actually challenging, which is kind of the whole point. Keeps you coming back.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📱</div>
+                <h3>Responsive Play</h3>
+                <p>Works on mobile and desktop. Touch and click both work smoothly. Had to make sure the coordinate detection scaled properly across screen sizes.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💾</div>
+                <h3>Score Persistence</h3>
+                <p>All scores live in PostgreSQL so they stick around. You can come back later and your best time is still there. Good for bragging rights.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="challenges">
+        <div class="section-header">
+            <div class="section-label">Development Journey</div>
+            <h2 class="section-title">Challenges & Solutions</h2>
+        </div>
+        <div class="challenges-content">
+            <div class="challenge-item">
+                <h3>Coordinate Precision</h3>
+                <p class="problem">Challenge: How do you know if someone clicked on a tiny character when the image scales differently on every device?</p>
+                <p class="solution">Solution: Set up bounding boxes for each character with specific coordinate ranges. When someone clicks, I calculate where they clicked as a percentage of the image size, not absolute pixels. That way it doesn't matter if you're on a phone or a 4K monitor—the detection still works accurately.</p>
+            </div>
+
+            <div class="challenge-item">
+                <h3>Image Scaling & Responsiveness</h3>
+                <p class="problem">Challenge: Making sure click detection works when the image gets resized for different screens without breaking the game.</p>
+                <p class="solution">Solution: Used CSS to scale images proportionally and calculated click coordinates as percentages. Sounds simple but took some debugging to get right. Once I figured it out, it worked consistently everywhere.</p>
+            </div>
+
+            <div class="challenge-item">
+                <h3>Timer Accuracy</h3>
+                <p class="problem">Challenge: Needed a timer that actually stayed accurate, even if someone switched browser tabs or their computer lagged.</p>
+                <p class="solution">Solution: Used JavaScript's performance.now() API which is way more precise than Date. Starts when the game loads, stops when all characters are found. Stores times in milliseconds so the leaderboard can handle people with very close times.</p>
+            </div>
+
+            <div class="challenge-item">
+                <h3>Game State Management</h3>
+                <p class="problem">Challenge: Keeping track of which characters were found, what's left to find, updating the UI, and knowing when the game is over.</p>
+                <p class="solution">Solution: React state handled this pretty cleanly. When you find a character, it updates the found list, removes it from the dropdown, and checks if you got them all. If you did, timer stops and your score gets submitted automatically.</p>
+            </div>
+
+            <div class="challenge-item">
+                <h3>Leaderboard Design</h3>
+                <p class="problem">Challenge: Making a leaderboard that's fair and actually motivates people to play again without being gameable.</p>
+                <p class="solution">Solution: Scores get validated on the server before going on the leaderboard. Times have to be reasonable—no one's finding all characters in 0.5 seconds. The leaderboard shows top players with their times, simple and effective.</p>
+            </div>
+
+            <div class="challenge-item">
+                <h3>Character Selection UX</h3>
+                <p class="problem">Challenge: How do you let people select which character to find without cluttering up the game board?</p>
+                <p class="solution">Solution: Made a floating dropdown that sits on top of the image but doesn't get in the way. Shows all available characters and grays out the ones you've already found. Works pretty intuitively—people figured it out without instructions.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Yash Sharma. All rights reserved.</p>
+    </footer>
+</body>
+</html>

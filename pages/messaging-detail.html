@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real-Time Chat — Project Detail | Yash Sharma</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #4A90E2;
+            --secondary: #7B68EE;
+            --dark: #0A0E27;
+            --dark-blue: #1A2332;
+            --light: #F4F4F9;
+            --accent: #50C878;
+            --text: #E8E8E8;
+        }
+
+        body {
+            font-family: 'Manrope', sans-serif;
+            background: var(--dark);
+            color: var(--text);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        .bg-decoration {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .bg-decoration::before,
+        .bg-decoration::after {
+            content: '';
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.15;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .bg-decoration::before {
+            width: 600px;
+            height: 600px;
+            background: var(--primary);
+            top: -200px;
+            right: -200px;
+        }
+
+        .bg-decoration::after {
+            width: 500px;
+            height: 500px;
+            background: var(--secondary);
+            bottom: -150px;
+            left: -150px;
+            animation-delay: 10s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(100px, -100px) scale(1.1); }
+            66% { transform: translate(-100px, 100px) scale(0.9); }
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 2rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(10, 14, 39, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .back-link {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s;
+        }
+
+        .back-link:hover {
+            color: var(--primary);
+            transform: translateX(-5px);
+        }
+
+        .logo {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.5rem;
+            font-weight: 400;
+            color: var(--primary);
+            letter-spacing: 1px;
+        }
+
+        .hero {
+            padding: 12rem 5% 6rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .project-label {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            background: rgba(74, 144, 226, 0.1);
+            border: 1px solid var(--primary);
+            border-radius: 50px;
+            color: var(--primary);
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+        }
+
+        h1 {
+            font-family: 'DM Serif Display', serif;
+            font-size: clamp(3rem, 6vw, 5rem);
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-description {
+            font-size: 1.3rem;
+            color: rgba(232, 232, 232, 0.7);
+            max-width: 800px;
+            margin-bottom: 3rem;
+            line-height: 1.8;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 3rem;
+        }
+
+        .tech-tag {
+            padding: 0.7rem 1.5rem;
+            background: rgba(74, 144, 226, 0.1);
+            border: 1px solid rgba(74, 144, 226, 0.3);
+            border-radius: 50px;
+            color: var(--primary);
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .project-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-block;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            box-shadow: 0 10px 30px rgba(74, 144, 226, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(74, 144, 226, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent);
+            background: rgba(80, 200, 120, 0.1);
+        }
+
+        .showcase {
+            padding: 4rem 5%;
+            position: relative;
+            z-index: 1;
+        }
+
+        .showcase-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            gap: 3rem;
+        }
+
+        .showcase-item {
+            background: linear-gradient(135deg, rgba(26, 35, 50, 0.6), rgba(10, 14, 39, 0.6));
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.4s;
+        }
+
+        .showcase-item:hover {
+            border-color: rgba(74, 144, 226, 0.3);
+            box-shadow: 0 30px 80px rgba(74, 144, 226, 0.2);
+        }
+
+        .showcase-image {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .showcase-caption {
+            padding: 2rem;
+        }
+
+        .showcase-caption h3 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: white;
+        }
+
+        .showcase-caption p {
+            color: rgba(232, 232, 232, 0.7);
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+
+        .features {
+            padding: 6rem 5%;
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-label {
+            color: var(--primary);
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-family: 'DM Serif Display', serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, rgba(26, 35, 50, 0.8), rgba(10, 14, 39, 0.8));
+            padding: 3rem 2.5rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.4s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(74, 144, 226, 0.3);
+            box-shadow: 0 20px 60px rgba(74, 144, 226, 0.2);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: white;
+        }
+
+        .feature-card p {
+            color: rgba(232, 232, 232, 0.7);
+            line-height: 1.7;
+        }
+
+        .challenges {
+            padding: 6rem 5%;
+            position: relative;
+            z-index: 1;
+            background: rgba(26, 35, 50, 0.3);
+        }
+
+        .challenges-content {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .challenge-item {
+            margin-bottom: 3rem;
+            padding: 2.5rem;
+            background: linear-gradient(135deg, rgba(26, 35, 50, 0.8), rgba(10, 14, 39, 0.8));
+            border-radius: 20px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .challenge-item h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: white;
+        }
+
+        .challenge-item .problem {
+            color: rgba(74, 144, 226, 0.9);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .challenge-item .solution {
+            color: rgba(232, 232, 232, 0.8);
+            line-height: 1.8;
+        }
+
+        footer {
+            padding: 3rem 5%;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            text-align: center;
+            color: rgba(232, 232, 232, 0.5);
+        }
+
+        @media (max-width: 768px) {
+            .project-links {
+                flex-direction: column;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-decoration"></div>
+
+    <nav>
+        <div class="nav-left">
+            <a href="../index.html" class="back-link">← Back to Portfolio</a>
+            <div class="logo">YS</div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <span class="project-label">Real-Time Application</span>
+            <h1>Messaging Platform</h1>
+            <p class="hero-description">A messaging app I built to see if I could nail real-time communication. Users can chat one-on-one, and everything stays secure with JWT authentication. The whole message history is saved, and it actually works pretty smoothly across different devices.</p>
+            
+            <div class="tech-stack">
+                <span class="tech-tag">React</span>
+                <span class="tech-tag">Node.js</span>
+                <span class="tech-tag">Express</span>
+                <span class="tech-tag">PostgreSQL</span>
+                <span class="tech-tag">JWT Authentication</span>
+                <span class="tech-tag">WebSocket</span>
+                <span class="tech-tag">REST API</span>
+            </div>
+
+            <div class="project-links">
+                <a href="https://github.com/YashSh7887" class="btn btn-primary">View on GitHub</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="showcase">
+        <div class="showcase-grid">
+            <div class="showcase-item">
+                <img src="../sources/messagingApp2.png" alt="Messaging App Inbox" class="showcase-image">
+                <div class="showcase-caption">
+                    <h3>Inbox Overview</h3>
+                    <p>Your inbox shows all your conversations at a glance. Dark theme because nobody wants to be blinded by a white screen at 2 AM. You can see message previews and jump between chats quickly.</p>
+                </div>
+            </div>
+
+            <div class="showcase-item">
+                <img src="../sources/messagingApp1.png" alt="Chat Conversation View" class="showcase-image">
+                <div class="showcase-caption">
+                    <h3>Conversation Interface</h3>
+                    <p>The actual chat view where the magic happens. Messages show up instantly, you can see the full conversation history, and it's pretty clear who said what. Added a typing indicator too because it's nice to know when someone's responding.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="section-header">
+            <div class="section-label">Capabilities</div>
+            <h2 class="section-title">Key Features</h2>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">💬</div>
+                <h3>Real-Time Messaging</h3>
+                <p>Messages show up instantly with WebSocket connections. No refreshing, no delays—just smooth conversation like you'd expect from any modern chat app.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔒</div>
+                <h3>Secure Authentication</h3>
+                <p>JWT tokens keep everything locked down. Passwords are encrypted, and only authenticated users can access their conversations. Pretty standard security stuff done right.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📝</div>
+                <h3>Message History</h3>
+                <p>Everything gets saved to PostgreSQL so you can scroll back through old conversations. Search works too if you need to find something specific.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">👥</div>
+                <h3>User Management</h3>
+                <p>Full user system with profiles and online status. You can search for people and start conversations—nothing too complicated, just what you need.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📱</div>
+                <h3>Responsive Design</h3>
+                <p>Works on your phone, tablet, desktop—whatever. The interface adapts without losing functionality or looking weird.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>Fast & Efficient</h3>
+                <p>Optimized the database queries and state management so it loads fast even with long conversation histories. Nobody likes waiting for their messages to load.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="challenges">
+        <div class="section-header">
+            <div class="section-label">Development Journey</div>
+            <h2 class="section-title">Challenges & Solutions</h2>
+        </div>
+        <div class="challenges-content">
+            <div class="challenge-item">
+                <h3>Real-Time Communication</h3>
+                <p class="problem">Challenge: Getting messages to appear instantly for both people without the page constantly refreshing or polling like crazy.</p>
+                <p class="solution">Solution: WebSockets were the answer here. Once you establish the connection, messages can flow both ways instantly. Had to handle disconnections gracefully and set up automatic reconnection, but once it was working, it felt pretty satisfying to see messages pop up in real-time.</p>
+            </div>
+
+            <div class="challenge-item">
+                <h3>Message Persistence</h3>
+                <p class="problem">Challenge: Storing all these messages efficiently without the database choking when conversations get really long.</p>
+                <p class="solution">Solution: Designed the schema carefully with proper indexes on the columns that get queried most. Instead of loading every message ever sent, I implemented pagination—load messages in chunks as you scroll. Also used connection pooling to handle multiple users without performance tanking.</p>
+            </div>
+
+            <div class="challenge-item">
+                <h3>State Management</h3>
+                <p class="problem">Challenge: Keeping track of multiple conversations, new messages, and making sure everything stays in sync across components.</p>
+                <p class="solution">Solution: React hooks saved me here. Used useState, useEffect, and useContext to keep everything organized. Built some custom hooks for the WebSocket stuff and message handling so I wasn't repeating code everywhere.</p>
+            </div>
+
+            <div class="challenge-item">
+                <h3>Authentication Flow</h3>
+                <p class="problem">Challenge: Making login secure but not annoying. Nobody wants to log in every five minutes.</p>
+                <p class="solution">Solution: JWT tokens with a refresh token strategy. The tokens stick around securely and get sent with API requests automatically. Built middleware to check authentication on both frontend and backend. Passwords get hashed with bcrypt—never store plain text passwords.</p>
+            </div>
+
+            <div class="challenge-item">
+                <h3>Cross-Device Synchronization</h3>
+                <p class="problem">Challenge: What happens when someone logs in from their phone and laptop at the same time? Messages need to show up everywhere.</p>
+                <p class="solution">Solution: The database is the single source of truth. When you log in, you get your full message history. WebSockets handle pushing new messages to all your active sessions in real-time. It just works.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Yash Sharma. All rights reserved.</p>
+    </footer>
+</body>
+</html>
